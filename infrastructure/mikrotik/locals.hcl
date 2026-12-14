@@ -123,8 +123,6 @@ locals {
       dns_servers = ["10.20.0.1"]
       domain      = "iot.h.vzkn.eu"
       static_leases = {
-        # 3D Printer
-        "10.20.0.220" = { name = "Bambu-Lab", mac = "48:CA:43:95:9F:D8" }
         # Wired on router ether2; isolated via st_iot_isolated. Wi-Fi must stay off.
         "10.20.0.221" = { name = "Qidi-Q2", mac = "02:AA:B8:F8:95:7A" }
         # Smart Plugs
