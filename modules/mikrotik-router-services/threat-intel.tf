@@ -55,5 +55,5 @@ resource "routeros_system_scheduler" "threat_intel_scheduler" {
   name     = "threat_intel_scheduler"
   interval = var.threat_intel_interval
   on_event = routeros_system_script.threat_intel_fetch.name
-  policy   = ["read", "write", "test", "policy"]
+  policy   = ["read", "write", "policy", "test"]
 }
