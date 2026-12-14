@@ -23,21 +23,18 @@ inputs = {
   # DNS
   upstream_dns = local.offsite_locals.upstream_dns
   adlists      = local.offsite_locals.adlists
+  # Point straight at Aincrad, not envoy-external: overriding external.vzkn.eu
+  # (the CNAME target of the public names) broke routing back to the homelab.
   static_dns = {
-    "external.vzkn.eu" = {
-      type    = "A"
-      address = "10.10.0.91"
-      comment = "Homelab envoy external"
-    }
-    "requests.vzkn.eu" = {
-      type    = "A"
-      address = "10.10.0.91"
-      comment = "Requests via envoy"
-    }
     "emby.vzkn.eu" = {
       type    = "A"
-      address = "10.10.0.91"
-      comment = "Emby via envoy"
+      address = "10.10.0.11"
+      comment = "Aincrad-Emby"
+    }
+    "silo.vzkn.eu" = {
+      type    = "A"
+      address = "10.10.0.11"
+      comment = "Aincrad-Silo"
     }
   }
 
@@ -50,8 +47,8 @@ inputs = {
 
   # Allowed hosts in remote homelab (firewall whitelist)
   homelab_allowed_hosts = {
-    "router"         = "10.10.0.1"
-    "envoy-external" = "10.10.0.91"
+    "router"  = "10.10.0.1"
+    "aincrad" = "10.10.0.11"
   }
 
   # WiFi
