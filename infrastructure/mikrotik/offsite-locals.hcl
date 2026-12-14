@@ -17,10 +17,10 @@ locals {
     "GeoffreyFrogeye"            = { url = "https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt" }
     "DandelionSprout"            = { url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt" }
     "FademindRisky"              = { url = "https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Risk/hosts" }
-    "URLhaus"                    = { url = "https://urlhaus.abuse.ch/downloads/hostfile" }
+    "URLhaus"                    = { url = "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt" }
     "DanPollock"                 = { url = "https://someonewhocares.org/hosts/hosts" }
     "Steven_Black"               = { url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" }
-    "POL_Cert"                   = { url = "https://hole.cert.pl/domains/domains_hosts.txt" }
+    "POL_Cert"                   = { url = "https://hole.cert.pl/domains/v2/domains_hosts.txt" }
     "Lightswitch05_AT"           = { url = "https://www.github.developerdan.com/hosts/lists/ads-and-tracking-extended.txt" }
     "Lightswitch05_AMP"          = { url = "https://www.github.developerdan.com/hosts/lists/amp-hosts-extended.txt" }
   }
