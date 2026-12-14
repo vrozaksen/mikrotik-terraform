@@ -176,15 +176,6 @@ locals {
       dst_port = routeros_interface_wireguard.wireguard.listen_port
       order    = 1000
     }
-    # Separate listener for the untrusted tunnel. WireGuard does not answer
-    # unauthenticated packets, so an extra open UDP port costs nothing.
-    "allow-wireguard-untrusted-connections" = {
-      chain    = "input"
-      action   = "accept"
-      protocol = "udp"
-      dst_port = routeros_interface_wireguard.untrusted.listen_port
-      order    = 1001
-    }
     "allow-wireguard-to-internet" = {
       chain              = "forward"
       action             = "accept"
@@ -261,41 +252,6 @@ locals {
       action       = "accept"
       in_interface = var.vlans.Trusted.name
       order        = 1199
-    }
-
-    # =========================================================================
-    # UNTRUSTED WIREGUARD (honeypot)
-    # =========================================================================
-    # The honeypot ships logs in and must reach nothing else. Matching on the
-    # interface rather than an address means a leaked peer key still buys only
-    # this one destination. Everything else falls through to drop-all.
-    "allow-wg-untrusted-to-victorialogs" = {
-      chain            = "forward"
-      action           = "accept"
-      in_interface     = routeros_interface_wireguard.untrusted.name
-      dst_address      = "10.10.0.92"
-      protocol         = "tcp"
-      dst_port         = "9428"
-      connection_state = "new"
-      order            = 1750
-    }
-
-    # Admin access the other way, so the honeypot can be worked on without
-    # exposing its management port to the internet it is bait for. Only the
-    # workstation, only 22222, only new connections the LAN starts -- the
-    # honeypot still cannot open anything inward. Its peer AllowedIPs must
-    # list this source too, or WireGuard drops the packets before the host.
-    "allow-workstation-to-honeypot-admin" = {
-      chain            = "forward"
-      action           = "accept"
-      in_interface     = var.vlans.Trusted.name
-      out_interface    = routeros_interface_wireguard.untrusted.name
-      src_address      = "10.100.0.102"
-      dst_address      = "10.255.9.2"
-      protocol         = "tcp"
-      dst_port         = "22222"
-      connection_state = "new"
-      order            = 1751
     }
 
     # =========================================================================
