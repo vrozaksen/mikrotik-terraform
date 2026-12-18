@@ -1,4 +1,4 @@
-# dotrepos:begin .shellcheckrc@8054e059c7ddfed7fc055ac2b614dcd279e842a1
+# dotrepos:begin .shellcheckrc@e4321b5af6840a73290edc87a0d3e8b6d9534c7d
 # Sourced files not available at analysis time (CI, dynamic paths).
 # SC1090 pairs with SC1091 — both fire when source paths are dynamic.
 disable=SC1090
