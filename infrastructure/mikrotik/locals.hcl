@@ -68,6 +68,8 @@ locals {
     # Netboot
     "matchbox.home.vzkn.eu"          = { address = "10.10.0.30", type = "A", comment = "Matchbox" },
     "omnichassis-bench.home.vzkn.eu" = { address = "10.10.0.12", type = "A", comment = "Omnichassis-HIL-Bench" },
+    # Engineering thesis lab: *.inz.vzkn.eu -> Cilium Gateway LB IP on vostro (LAN only)
+    "inz.vzkn.eu" = { address = "10.50.0.11", type = "A", match_subdomain = true, comment = "inz-platform Gateway" },
     # HASS ZigBee
     "slzb.home.vzkn.eu" = { address = "10.10.0.65", type = "A", comment = "SLZB" },
     # 3D Printing
@@ -188,6 +190,20 @@ locals {
         # VX Mobile
         "10.100.0.110" = { name = "vx-s25-u", mac = "80:75:BF:AF:49:0D" }
       }
+    },
+    # Engineering thesis lab (inz-platform): single Talos node "vostro".
+    # Isolated by default deny: internet, DNS and NTP only; reachable from Trusted.
+    # .1 gateway, .2-.6 DHCP (Talos maintenance boot), .10 vostro, .11-.12 Cilium LB pool.
+    "Inz" = {
+      name          = "Inz"
+      vlan_id       = 50
+      network       = "10.50.0.0"
+      cidr_suffix   = "28"
+      gateway       = "10.50.0.1"
+      dhcp_pool     = ["10.50.0.2-10.50.0.6"]
+      dns_servers   = ["10.50.0.1"]
+      domain        = "inz.h.vzkn.eu"
+      static_leases = {}
     },
     "DMZ" = {
       name        = "DMZ"

@@ -38,9 +38,9 @@ resource "routeros_ip_firewall_addr_list" "trusted_devices" {
 # Dynamic lists (auto-generated) - define access per VLAN for services
 locals {
   service_access = {
-    dns = ["Trusted", "IoT", "Servers", "DMZ"],
-    ntp = ["Trusted", "IoT", "Servers", "DMZ"],
-    wan = ["Trusted", "IoT", "Servers", "Guest", "DMZ"],
+    dns = ["Trusted", "IoT", "Servers", "DMZ", "Inz"],
+    ntp = ["Trusted", "IoT", "Servers", "DMZ", "Inz"],
+    wan = ["Trusted", "IoT", "Servers", "Guest", "DMZ", "Inz"],
   }
 }
 resource "routeros_ip_firewall_addr_list" "ag_service_lists" {

@@ -34,7 +34,7 @@ inputs = {
 
   vlans = local.shared_locals.vlans
   # Port layout:
-  # Top     [2-DL] [4-CP1m] [6-CP1e] [8-CP2m] [10-CP2e] [12-CP3m] [14-CP3e] [16-] [18-] [20-] [22-] [24-Tr]
+  # Top     [2-DL] [4-CP1m] [6-CP1e] [8-CP2m] [10-CP2e] [12-CP3m] [14-CP3e] [16-Inz] [18-] [20-] [22-] [24-Tr]
   # Bottom  [1-UL] [3-W1  ] [5-W1  ] [7-W2  ] [9-W2   ] [11-W3  ] [13-W3  ] [15-W4] [17-W4] [19-Ain] [21-Ain] [23-Tr]
   ethernet_interfaces = {
     # "ether1" = { comment = "MGMT", untagged = local.shared_locals.vlans.Servers.name }
@@ -61,8 +61,10 @@ inputs = {
     "sfp-sfpplus12" = { comment = "K8S_CP3", untagged = local.shared_locals.vlans.Servers.name }
     "sfp-sfpplus14" = { comment = "K8S_CP3", untagged = local.shared_locals.vlans.Servers.name }
 
-    # === Free (16, 18, 20, 22) ===
-    "sfp-sfpplus16" = {}
+    # === Engineering thesis lab (16): vostro, RJ45 SFP+ module, access port ===
+    "sfp-sfpplus16" = { comment = "vostro (inz)", untagged = local.shared_locals.vlans.Inz.name }
+
+    # === Free (18, 20, 22) ===
     "sfp-sfpplus18" = {}
     "sfp-sfpplus20" = {}
     "sfp-sfpplus22" = {}
@@ -93,25 +95,26 @@ inputs = {
     "qsfpplus2-3" = {}
     "qsfpplus2-4" = {}
   }
+  # Worker trunks carry every VLAN except Servers (untagged) and Inz (isolated thesis lab).
   bond_interfaces = {
     # === K8S Workers - bottom row bonds ===
     "K8S_W1" = {
       slaves   = ["sfp-sfpplus3", "sfp-sfpplus5"]
       comment  = "K8S_W1 alfheim"
       untagged = local.shared_locals.vlans.Servers.name
-      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if name != "Servers"]
+      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if !contains(["Servers", "Inz"], name)]
     }
     "K8S_W2" = {
       slaves   = ["sfp-sfpplus7", "sfp-sfpplus9"]
       comment  = "K8S_W2 alne"
       untagged = local.shared_locals.vlans.Servers.name
-      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if name != "Servers"]
+      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if !contains(["Servers", "Inz"], name)]
     }
     "K8S_W3" = {
       slaves   = ["sfp-sfpplus11", "sfp-sfpplus13"]
       comment  = "K8S_W3 ainias"
       untagged = local.shared_locals.vlans.Servers.name
-      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if name != "Servers"]
+      tagged   = [for name, vlan in local.shared_locals.vlans : vlan.name if !contains(["Servers", "Inz"], name)]
     }
     # === Aincrad NAS ===
     "Aincrad" = {
