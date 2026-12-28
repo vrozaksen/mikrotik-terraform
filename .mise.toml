@@ -5,7 +5,7 @@ uv = "0.12.24"
 
 # Project
 opentofu = "1.13.14"
-terragrunt = "1.0.8"
+terragrunt = "1.2.4"
 just = "1.60.0"
 
 # Lint / format, used by lefthook and `just lint`; bumped by Renovate
