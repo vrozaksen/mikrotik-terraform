@@ -3,7 +3,6 @@ extends: default
 ignore: |
   .git/
   .github/workflows/
-  .forgejo/workflows/
   node_modules/
   venv/
   target/
