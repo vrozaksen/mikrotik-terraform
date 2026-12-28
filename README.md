@@ -27,7 +27,7 @@ DNS / supporting:
 
 ```text
 .
-├── .forgejo/workflows/      # CI: lint + terraform fan-out to dotrepos leaves
+├── .tekton/                 # CI: `just lint` on Tekton
 ├── docs/img/                # README image assets
 ├── infrastructure/          # Terragrunt root configs (per device / per record)
 │   ├── mikrotik/
@@ -50,7 +50,7 @@ DNS / supporting:
 ├── scripts/plan-filter.sh   # filters noisy terragrunt plan output
 ├── .env                     # local secrets (gitignored, populated by `just env`)
 ├── .mise.toml               # tool pinning (opentofu, terragrunt, just, linters)
-├── .lefthook.toml           # pre-commit hooks (dotrepos remote + tofu/terragrunt fmt)
+├── .lefthook.toml           # pre-commit hooks (the `just lint` tools)
 ├── commitlint.config.js     # conventional-commit rules
 ├── justfile                 # task runner: env / plan / apply / clean
 ├── root.hcl                 # terragrunt remote_state config (S3-compatible)

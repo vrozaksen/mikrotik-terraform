@@ -1,12 +1,38 @@
-[[remotes]]
-git_url = "https://git.vzkn.eu/vrozaksen/dotrepos.git"
-ref     = "main"
-# Lefthook caches the remote in .git/info and never re-pulls on its own;
-# a stale copy rejected the new runner labels (2026-10-14).
-refetch_frequency = "24h"
-configs = ["lefthook.toml"]
+# `mise exec --` runs the tools pinned in .mise.toml. A missing tool is a hard fail.
 
-# ── via mise (opentofu, terragrunt declared in .mise.toml) ────────────────
+[commit-msg.commands.commitlint]
+run = "mise exec -- commitlint --edit {1}"
+
+[pre-commit]
+parallel = true
+
+[pre-commit.commands.editorconfig]
+run = "mise exec -- ec {staged_files}"
+
+[pre-commit.commands.gitleaks]
+run = "mise exec -- gitleaks git --staged --redact --no-banner"
+
+[pre-commit.commands.shellcheck]
+run = "mise exec -- shellcheck {staged_files}"
+glob = ["*.sh"]
+
+[pre-commit.commands.markdownlint]
+run = "mise exec -- markdownlint {staged_files}"
+glob = ["*.md"]
+
+[pre-commit.commands.yamllint]
+run = "mise exec -- yamllint {staged_files}"
+glob = ["*.yaml", "*.yml"]
+
+[pre-commit.commands.yamlfmt]
+run = "mise exec -- yamlfmt -lint {staged_files}"
+glob = ["*.yaml", "*.yml"]
+fail_text = "yaml files not formatted. Run: mise exec -- yamlfmt ."
+
+[pre-commit.commands.just-fmt]
+run = "mise exec -- just --fmt --check --unstable"
+glob = ["justfile"]
+fail_text = "justfile not formatted. Run: mise exec -- just --fmt --unstable"
 
 [pre-commit.commands.format-tofu]
 run = "mise exec -- tofu fmt {staged_files}"

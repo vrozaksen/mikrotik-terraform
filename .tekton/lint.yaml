@@ -1,0 +1,28 @@
+---
+# Runs `just lint`, the same command as on a workstation.
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: lint
+  annotations:
+    pipelinesascode.tekton.dev/on-event: "[pull_request, push]"
+    pipelinesascode.tekton.dev/on-target-branch: "[main]"
+    pipelinesascode.tekton.dev/cancel-in-progress: "true"
+spec:
+  timeouts:
+    pipeline: 30m
+  pipelineSpec:
+    tasks:
+      - name: lint
+        taskRef:
+          resolver: cluster
+          params:
+            - name: name
+              value: mise
+        params:
+          - name: url
+            value: "{{ repo_url }}"
+          - name: revision
+            value: "{{ revision }}"
+          - name: recipe
+            value: lint

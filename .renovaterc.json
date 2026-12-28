@@ -2,7 +2,6 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "local>vrozaksen/renovate-config",
-        "local>vrozaksen/dotrepos//.renovate-dotrepos.json5",
         ":semanticCommits"
     ],
     "customManagers": [

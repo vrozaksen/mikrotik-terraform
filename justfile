@@ -39,11 +39,11 @@ apply-local:
 
 # Run terragrunt plan for specific path
 plan-path path:
-    cd {{path}} && terragrunt plan
+    cd {{ path }} && terragrunt plan
 
 # Run terragrunt apply for specific path
 apply-path path:
-    cd {{path}} && terragrunt apply
+    cd {{ path }} && terragrunt apply
 
 # Clean terragrunt cache
 clean:
@@ -52,3 +52,17 @@ clean:
 # Initialize all modules
 init:
     terragrunt init --all
+
+# Lint everything; CI runs the same (tools from .mise.toml)
+lint:
+    ec
+    just --fmt --check --unstable
+    yamlfmt -lint
+    yamllint .
+    git ls-files -z '*.md' | xargs -0 -r markdownlint
+    git ls-files -z '*.sh' | xargs -0 -r shellcheck
+    commitlint --from origin/main
+    tofu fmt -recursive -check
+    terragrunt hcl format --check
+    gitleaks git --redact --no-banner
+    trivy fs --scanners misconfig --severity HIGH,CRITICAL --exit-code 1 --quiet .
