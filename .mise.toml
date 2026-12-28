@@ -4,7 +4,7 @@ node = "26.15.1"
 uv = "0.12.24"
 
 # Project
-opentofu = "1.11.14"
+opentofu = "1.13.14"
 terragrunt = "1.0.8"
 just = "1.60.0"
 
