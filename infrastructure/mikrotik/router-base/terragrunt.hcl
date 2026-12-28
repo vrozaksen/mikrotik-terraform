@@ -26,6 +26,9 @@ inputs = {
   timezone                = local.shared_locals.timezone
   ntp_servers             = [local.shared_locals.cloudflare_ntp]
 
+  # Backup spanning tree root behind the CRS326 (0x1000).
+  bridge_priority = "0x2000"
+
   vlans = local.shared_locals.vlans
   ethernet_interfaces = {
     "ether1" = { comment = "Vectra Uplink", bridge_port = false }

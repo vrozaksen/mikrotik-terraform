@@ -7,6 +7,7 @@ resource "routeros_interface_bridge" "bridge" {
   comment        = var.bridge_comment
   vlan_filtering = true
   mtu            = var.bridge_mtu
+  priority       = var.bridge_priority
 }
 
 

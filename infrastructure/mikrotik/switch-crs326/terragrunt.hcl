@@ -32,6 +32,9 @@ inputs = {
   timezone                = local.shared_locals.timezone
   ntp_servers             = [local.shared_locals.cloudflare_ntp]
 
+  # Spanning tree root: with equal priorities the wAP won on its low MAC.
+  bridge_priority = "0x1000"
+
   vlans = local.shared_locals.vlans
   # Port layout:
   # Top     [2-DL] [4-CP1m] [6-CP1e] [8-CP2m] [10-CP2e] [12-CP3m] [14-CP3e] [16-Inz] [18-] [20-] [22-] [24-Tr]

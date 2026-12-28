@@ -93,6 +93,17 @@ variable "bridge_mtu" {
   description = "MTU for the bridge interface. If null, defaults to 1514."
 }
 
+variable "bridge_priority" {
+  type        = string
+  default     = null
+  description = "Spanning tree priority in hex, a multiple of 0x1000. The lowest wins the root election. If null, the RouterOS default (0x8000) stays."
+
+  validation {
+    condition     = var.bridge_priority == null || can(regex("^0x[0-9A-F]000$", var.bridge_priority))
+    error_message = "bridge_priority must look like 0x1000 (upper-case hex, a multiple of 0x1000)."
+  }
+}
+
 
 # =================================================================================================
 # VLAN Configuration
