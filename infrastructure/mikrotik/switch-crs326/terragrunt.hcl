@@ -35,7 +35,7 @@ inputs = {
   vlans = local.shared_locals.vlans
   # Port layout:
   # Top     [2-DL] [4-CP1m] [6-CP1e] [8-CP2m] [10-CP2e] [12-CP3m] [14-CP3e] [16-Inz] [18-] [20-] [22-] [24-Tr]
-  # Bottom  [1-UL] [3-W1  ] [5-W1  ] [7-W2  ] [9-W2   ] [11-W3  ] [13-W3  ] [15-W4] [17-W4] [19-Ain] [21-Ain] [23-Tr]
+  # Bottom  [1-UL] [3-W1  ] [5-W1  ] [7-W2  ] [9-W2   ] [11-W3  ] [13-W3  ] [15-CI] [17-  ] [19-Ain] [21-Ain] [23-Tr]
   ethernet_interfaces = {
     # "ether1" = { comment = "MGMT", untagged = local.shared_locals.vlans.Servers.name }
 
@@ -43,14 +43,15 @@ inputs = {
     "sfp-sfpplus1" = { comment = "Uplink", tagged = local.shared_locals.all_vlans }
     "sfp-sfpplus2" = { comment = "HORRACO Downlink", tagged = local.shared_locals.all_vlans }
 
-    # === K8S Workers - bottom row bonds (3+5, 7+9, 11+13, 15+17) ===
+    # === K8S Workers - bottom row bonds (3+5, 7+9, 11+13) ===
     "sfp-sfpplus3"  = { comment = "K8S_W1", bridge_port = false }
     "sfp-sfpplus5"  = { comment = "K8S_W1", bridge_port = false }
     "sfp-sfpplus7"  = { comment = "K8S_W2", bridge_port = false }
     "sfp-sfpplus9"  = { comment = "K8S_W2", bridge_port = false }
     "sfp-sfpplus11" = { comment = "K8S_W3", bridge_port = false }
     "sfp-sfpplus13" = { comment = "K8S_W3", bridge_port = false }
-    "sfp-sfpplus15" = { comment = "FREE", bridge_port = false }
+    # CI-only worker on a 1G RJ45 module, access port
+    "sfp-sfpplus15" = { comment = "granzam (CI)", untagged = local.shared_locals.vlans.Servers.name }
     "sfp-sfpplus17" = { comment = "FREE", bridge_port = false }
 
     # === K8S Control Plane - top row (4+6, 8+10, 12+14) - active-backup on node side ===

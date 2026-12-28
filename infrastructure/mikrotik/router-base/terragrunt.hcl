@@ -33,7 +33,7 @@ inputs = {
     # "ether2" = { comment = "LTE Uplink", bridge_port = false }
     "ether2" = { comment = "Qidi-Q2", untagged = local.shared_locals.vlans.IoT.name }
     "ether3" = { comment = "SLZB", untagged = local.shared_locals.vlans.Servers.name }
-    "ether4" = { comment = "omnichassis-bench", untagged = local.shared_locals.vlans.Servers.name }
+    "ether4" = { comment = "RIPE Atlas Probe", untagged = local.shared_locals.vlans.DMZ.name }
     "ether5" = {
       comment  = "TV-Living-Room",
       untagged = local.shared_locals.vlans.IoT.name

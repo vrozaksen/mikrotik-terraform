@@ -65,9 +65,10 @@ locals {
     "alfheim" = { address = "10.10.0.21", type = "A", comment = "alfheim" },
     "alne"    = { address = "10.10.0.22", type = "A", comment = "alne" },
     "ainias"  = { address = "10.10.0.23", type = "A", comment = "ainias" },
+    "granzam" = { address = "10.10.0.24", type = "A", comment = "granzam" },
+    "tolbana" = { address = "10.10.0.25", type = "A", comment = "tolbana" },
     # Netboot
-    "matchbox.home.vzkn.eu"          = { address = "10.10.0.30", type = "A", comment = "Matchbox" },
-    "omnichassis-bench.home.vzkn.eu" = { address = "10.10.0.12", type = "A", comment = "Omnichassis-HIL-Bench" },
+    "matchbox.home.vzkn.eu" = { address = "10.10.0.30", type = "A", comment = "Matchbox" },
     # Engineering thesis lab: *.inz.vzkn.eu -> Cilium Gateway LB IP on vostro (LAN only)
     "inz.vzkn.eu" = { address = "10.50.0.11", type = "A", match_subdomain = true, comment = "inz-platform Gateway" },
     # HASS ZigBee
@@ -102,7 +103,6 @@ locals {
         ### Rack - NAS & Servers
         "10.10.0.10" = { name = "pi", mac = "00:E0:4C:36:2A:CD" }
         "10.10.0.11" = { name = "aincrad", mac = "F8:F2:1E:47:00:70" } # "10.10.0.11" = { name = "aincrad", mac = "9C:6B:00:79:11:99" } # 9C:DC:71:46:0F:20
-        "10.10.0.12" = { name = "omnichassis-bench", mac = "F8:75:A4:09:50:FD" }
         ### Rack - K8s Control Plane Nodes
         "10.10.0.15" = { name = "saga", mac = "E0:51:D8:1F:43:3D" }
         "10.10.0.16" = { name = "eir", mac = "E0:51:D8:1F:AC:84" }
@@ -111,6 +111,8 @@ locals {
         "10.10.0.21" = { name = "alfheim", mac = "F8:F2:1E:CD:7A:30" }
         "10.10.0.22" = { name = "alne", mac = "3C:FD:FE:02:06:80" }
         "10.10.0.23" = { name = "ainias", mac = "44:49:88:03:C7:CC" }
+        "10.10.0.24" = { name = "granzam", mac = "F8:75:A4:09:50:FD" } # former omnichassis-bench
+        "10.10.0.25" = { name = "tolbana", mac = "52:54:00:10:10:25" } # VM on aincrad
         # Rack - HASS ZigBee Coordinator
         "10.10.0.65" = { name = "slzb", mac = "F4:65:0B:44:F3:EB" }
       }
