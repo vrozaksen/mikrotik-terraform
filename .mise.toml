@@ -1,7 +1,7 @@
 [tools]
 # Runtimes that install the npm: and yamllint tools below
 node = "26.1.0"
-uv = "0.12.21"
+uv = "0.12.24"
 
 # Project
 opentofu = "1.11.14"
