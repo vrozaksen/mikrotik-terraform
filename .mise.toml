@@ -9,7 +9,7 @@ terragrunt = "1.2.4"
 just = "1.60.0"
 
 # Lint / format, used by lefthook and `just lint`; bumped by Renovate
-"aqua:editorconfig-checker/editorconfig-checker" = "3.11.3"
+"aqua:editorconfig-checker/editorconfig-checker" = "4.1.0"
 gitleaks = "8.30.1"
 lefthook = "2.3.3"
 shellcheck = "0.12.0"
