@@ -5,8 +5,11 @@ kind: PipelineRun
 metadata:
   name: lint
   annotations:
-    pipelinesascode.tekton.dev/on-event: "[pull_request, push]"
-    pipelinesascode.tekton.dev/on-target-branch: "[main]"
+    # A bot's pull request starts nothing: Forgejo tells only an admin of the repository whether the
+    # sender may run CI. A push needs no such answer, so the branches of bots run on the push.
+    pipelinesascode.tekton.dev/on-cel-expression: >-
+      event in ["pull_request", "push"] && (target_branch == "main" ||
+      event == "push" && body.sender.login == "renovate-bot")
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
 spec:
   timeouts:
